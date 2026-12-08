@@ -151,6 +151,68 @@
     }
   }
 
+  // ---------- تشغيل التسجيلات الصوتية الجاهزة ----------
+  let narrationAudio = null;
+  let narrationToken = 0;
+
+  function stopNarration() {
+    narrationToken += 1;
+    if (!narrationAudio) return;
+    const audio = narrationAudio;
+    narrationAudio = null;
+    try {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    } catch (err) {
+      /* تجاهل أي خطأ أثناء الإيقاف */
+    }
+  }
+
+  function stopAllAudio() {
+    stopSpeaking();
+    stopNarration();
+  }
+
+  function playClip(url, fallbackText) {
+    stopNarration();
+    stopSpeaking();
+    if (!url || typeof window.Audio !== 'function') {
+      speakArabic(fallbackText);
+      return;
+    }
+    const token = narrationToken;
+    let fellBack = false;
+    const fallback = () => {
+      if (fellBack) return;
+      fellBack = true;
+      if (token === narrationToken) speakArabic(fallbackText);
+    };
+    let audio;
+    try {
+      audio = new window.Audio(url);
+    } catch (err) {
+      fallback();
+      return;
+    }
+    narrationAudio = audio;
+    audio.preload = 'auto';
+    audio.addEventListener('ended', () => {
+      if (narrationAudio === audio) narrationAudio = null;
+    });
+    audio.addEventListener('error', () => {
+      if (narrationAudio === audio) narrationAudio = null;
+      fallback();
+    });
+    const started = audio.play();
+    if (started && typeof started.catch === 'function') {
+      started.catch(() => {
+        if (narrationAudio === audio) narrationAudio = null;
+        fallback();
+      });
+    }
+  }
+
   function speakArabic(text) {
     if (!('speechSynthesis' in window)) {
       showToast('متصفحك لا يدعم القراءة الصوتية حالياً.');
@@ -279,6 +341,7 @@
   function openGalleryModal(index) {
     const list = getFilteredPictures();
     if (!list.length) return;
+    stopAllAudio();
     state.currentPicIndex = (index + list.length) % list.length;
     const pic = list[state.currentPicIndex];
     modalPicImg.src = pic.image;
@@ -293,7 +356,7 @@
 
   function closeGalleryModal() {
     galleryModalEl.classList.add('hidden');
-    stopSpeaking();
+    stopAllAudio();
   }
 
   galleryFiltersEl.addEventListener('click', (e) => {
@@ -330,7 +393,7 @@
   document.getElementById('speakFactBtn').addEventListener('click', () => {
     const list = getFilteredPictures();
     const pic = list[state.currentPicIndex];
-    if (pic) speakArabic(`${pic.title}. هل تعلم؟ ${pic.fact}`);
+    if (pic) playClip(`audio/fact-${pic.id}.mp3`, `${pic.title}. هل تعلم؟ ${pic.fact}`);
   });
   galleryModalEl.addEventListener('click', (e) => {
     if (e.target === galleryModalEl) closeGalleryModal();
@@ -382,6 +445,7 @@
   function renderStoryPage() {
     const story = state.currentStory;
     if (!story) return;
+    stopAllAudio();
     const total = story.pages.length;
     const page = story.pages[state.currentStoryPage];
 
@@ -427,7 +491,7 @@
 
   function closeStoryModal() {
     storyModalEl.classList.add('hidden');
-    stopSpeaking();
+    stopAllAudio();
   }
 
   storiesGridEl.addEventListener('click', (e) => {
@@ -484,7 +548,8 @@
   document.getElementById('speakStoryBtn').addEventListener('click', () => {
     if (!state.currentStory) return;
     const page = state.currentStory.pages[state.currentStoryPage];
-    speakArabic(page.text);
+    if (!page) return;
+    playClip(`audio/story-${state.currentStory.id}-${state.currentStoryPage}.mp3`, page.text);
   });
 
   document.getElementById('closeStoryModal').addEventListener('click', closeStoryModal);
