@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BE2FF" />
+      <stop offset="65%" stop-color="#E7F9FF" />
+      <stop offset="100%" stop-color="#FFF9DC" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE57F" stop-opacity="1" />
+      <stop offset="65%" stop-color="#FFD54F" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#FFD54F" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="carrotGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF59D" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#FFD54F" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#FFD54F" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9EE08D" />
+      <stop offset="100%" stop-color="#6CC46A" />
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FD174" />
+      <stop offset="100%" stop-color="#4DAE57" />
+    </linearGradient>
+    <linearGradient id="goldenCarrot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE066" />
+      <stop offset="50%" stop-color="#FFB703" />
+      <stop offset="100%" stop-color="#FB8500" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="600" fill="url(#sky)" />
+
+  <!-- Sun -->
+  <circle cx="660" cy="115" r="105" fill="url(#sunGlow)" />
+  <circle cx="660" cy="115" r="46" fill="#FFD147" />
+
+  <!-- Fluffy Clouds -->
+  <g fill="#FFFFFF" opacity="0.92">
+    <circle cx="135" cy="115" r="34" />
+    <circle cx="172" cy="102" r="42" />
+    <circle cx="215" cy="116" r="32" />
+    <rect x="130" y="114" width="90" height="33" rx="16" />
+
+    <circle cx="445" cy="86" r="24" />
+    <circle cx="475" cy="78" r="30" />
+    <circle cx="506" cy="88" r="22" />
+    <rect x="442" y="86" width="66" height="24" rx="12" />
+  </g>
+
+  <!-- Distant Hills -->
+  <path d="M0 400 Q200 320 430 385 T800 360 L800 600 L0 600 Z" fill="url(#hillBack)" />
+  <!-- Foreground Meadow -->
+  <path d="M0 440 Q260 390 520 445 T800 420 L800 600 L0 600 Z" fill="url(#hillFront)" />
+
+  <!-- Cozy Oak Tree on Left -->
+  <rect x="75" y="255" width="38" height="190" rx="14" fill="#9A6842" />
+  <circle cx="94" cy="215" r="82" fill="#59B85B" />
+  <circle cx="48" cy="245" r="56" fill="#6EC76C" />
+  <circle cx="145" cy="245" r="58" fill="#4BA450" />
+
+  <!-- Meadow Flowers -->
+  <g>
+    <circle cx="185" cy="500" r="8" fill="#FF7A90" />
+    <circle cx="195" cy="492" r="8" fill="#FF7A90" />
+    <circle cx="195" cy="508" r="8" fill="#FF7A90" />
+    <circle cx="175" cy="492" r="8" fill="#FF7A90" />
+    <circle cx="175" cy="508" r="8" fill="#FF7A90" />
+    <circle cx="185" cy="500" r="6" fill="#FFE066" />
+
+    <circle cx="620" cy="515" r="8" fill="#FFFFFF" />
+    <circle cx="630" cy="507" r="8" fill="#FFFFFF" />
+    <circle cx="630" cy="523" r="8" fill="#FFFFFF" />
+    <circle cx="610" cy="507" r="8" fill="#FFFFFF" />
+    <circle cx="610" cy="523" r="8" fill="#FFFFFF" />
+    <circle cx="620" cy="515" r="6" fill="#FFB703" />
+
+    <circle cx="520" cy="545" r="7" fill="#C77DFF" />
+    <circle cx="529" cy="538" r="7" fill="#C77DFF" />
+    <circle cx="529" cy="552" r="7" fill="#C77DFF" />
+    <circle cx="511" cy="538" r="7" fill="#C77DFF" />
+    <circle cx="511" cy="552" r="7" fill="#C77DFF" />
+    <circle cx="520" cy="545" r="5" fill="#FFE066" />
+  </g>
+
+  <!-- Shadow under rabbit -->
+  <ellipse cx="395" cy="512" rx="95" ry="20" fill="#3B8E44" opacity="0.4" />
+
+  <!-- Cute White Rabbit (Farfour) -->
+  <!-- Ears -->
+  <g transform="rotate(-10 355 215)">
+    <ellipse cx="355" cy="195" rx="22" ry="66" fill="#FFFFFF" stroke="#E8DFD5" stroke-width="3" />
+    <ellipse cx="355" cy="200" rx="11" ry="44" fill="#FFB3C6" />
+  </g>
+  <g transform="rotate(12 435 215)">
+    <ellipse cx="435" cy="195" rx="22" ry="66" fill="#FFFFFF" stroke="#E8DFD5" stroke-width="3" />
+    <ellipse cx="435" cy="200" rx="11" ry="44" fill="#FFB3C6" />
+  </g>
+
+  <!-- Body -->
+  <ellipse cx="395" cy="420" rx="68" ry="82" fill="#FFFFFF" stroke="#E8DFD5" stroke-width="3" />
+  <ellipse cx="395" cy="430" rx="44" ry="56" fill="#FFF7FA" />
+
+  <!-- Feet -->
+  <ellipse cx="355" cy="500" rx="34" ry="18" fill="#FFFFFF" stroke="#E8DFD5" stroke-width="3" />
+  <ellipse cx="435" cy="500" rx="34" ry="18" fill="#FFFFFF" stroke="#E8DFD5" stroke-width="3" />
+
+  <!-- Tail -->
+  <circle cx="326" cy="462" r="22" fill="#FFFFFF" stroke="#E8DFD5" stroke-width="3" />
+
+  <!-- Head -->
+  <circle cx="395" cy="295" r="68" fill="#FFFFFF" stroke="#E8DFD5" stroke-width="3" />
+  <!-- Rosy Cheeks -->
+  <ellipse cx="352" cy="312" rx="14" ry="9" fill="#FFB3C6" opacity="0.65" />
+  <ellipse cx="438" cy="312" rx="14" ry="9" fill="#FFB3C6" opacity="0.65" />
+  <!-- Eyes -->
+  <circle cx="370" cy="288" r="10" fill="#2A2438" />
+  <circle cx="367" cy="284" r="3.5" fill="#FFFFFF" />
+  <circle cx="420" cy="288" r="10" fill="#2A2438" />
+  <circle cx="417" cy="284" r="3.5" fill="#FFFFFF" />
+  <!-- Nose & Smile -->
+  <ellipse cx="395" cy="306" rx="8" ry="6" fill="#FF758F" />
+  <path d="M383 318 Q395 330 407 318" fill="none" stroke="#2A2438" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Blue Scarf -->
+  <path d="M342 350 Q395 374 448 350 Q456 368 440 378 Q395 398 350 378 Q334 368 342 350 Z" fill="#38B6FF" stroke="#188FD6" stroke-width="3" />
+  <path d="M415 368 L448 422 L420 432 L396 376 Z" fill="#38B6FF" stroke="#188FD6" stroke-width="3" stroke-linejoin="round" />
+
+  <!-- Glowing Golden Carrot -->
+  <circle cx="485" cy="382" r="78" fill="url(#carrotGlow)" />
+  <g transform="translate(485, 390) rotate(28)">
+    <!-- Carrot Leaves -->
+    <path d="M-8 -44 Q-24 -76 -4 -78 Q6 -60 0 -44 Z" fill="#38B000" />
+    <path d="M0 -46 Q0 -85 16 -80 Q14 -58 6 -44 Z" fill="#70E000" />
+    <path d="M8 -42 Q28 -72 34 -56 Q18 -44 8 -38 Z" fill="#38B000" />
+    <!-- Carrot Body -->
+    <path d="M-24 -42 Q0 -52 24 -42 L6 58 Q0 72 -6 58 Z" fill="url(#goldenCarrot)" stroke="#E07A00" stroke-width="3" />
+    <path d="M-12 -18 L4 -18 M-8 8 L10 8 M-4 32 L6 32" stroke="#FFF3B0" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Rabbit Paws holding carrot -->
+  <ellipse cx="445" cy="405" rx="22" ry="15" transform="rotate(-18 445 405)" fill="#FFFFFF" stroke="#E8DFD5" stroke-width="3" />
+  <ellipse cx="352" cy="410" rx="20" ry="15" transform="rotate(20 352 410)" fill="#FFFFFF" stroke="#E8DFD5" stroke-width="3" />
+
+  <!-- Butterflies -->
+  <g transform="translate(260, 215) rotate(-15)">
+    <ellipse cx="-12" cy="-6" rx="14" ry="10" fill="#FF9E00" />
+    <ellipse cx="12" cy="-6" rx="14" ry="10" fill="#FF9E00" />
+    <ellipse cx="-9" cy="9" rx="10" ry="8" fill="#FFD166" />
+    <ellipse cx="9" cy="9" rx="10" ry="8" fill="#FFD166" />
+    <rect x="-3" y="-12" width="6" height="26" rx="3" fill="#2A2438" />
+  </g>
+  <g transform="translate(565, 250) rotate(12)">
+    <ellipse cx="-11" cy="-5" rx="12" ry="9" fill="#FF70A6" />
+    <ellipse cx="11" cy="-5" rx="12" ry="9" fill="#FF70A6" />
+    <ellipse cx="-8" cy="8" rx="9" ry="7" fill="#FF9770" />
+    <ellipse cx="8" cy="8" rx="9" ry="7" fill="#FF9770" />
+    <rect x="-2.5" y="-10" width="5" height="22" rx="2.5" fill="#2A2438" />
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#FFF59D">
+    <path d="M525 320 L529 332 L541 336 L529 340 L525 352 L521 340 L509 336 L521 332 Z" />
+    <path d="M442 332 L445 340 L453 343 L445 346 L442 354 L439 346 L431 343 L439 340 Z" />
+  </g>
+</svg>

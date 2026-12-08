@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم المرح | صور وقصص وألعاب للأطفال</title>
+  <meta name="description" content="موقع ترفيهي وتعليمي آمن للأطفال يضم معرض صور مشوّق، مكتبة قصص مصورة بالصوت، وألعاب ذكاء ورسم ممتعة." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFB830'/%3E%3Cpath d='M32 10l6.2 12.6 13.9 2-10 9.8 2.4 13.8L32 41.7l-12.5 6.5 2.4-13.8-10-9.8 13.9-2z' fill='%23FFFDF7'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating background decorations -->
+  <div class="bg-decorations" aria-hidden="true">
+    <span class="float-shape shape-1">☁️</span>
+    <span class="float-shape shape-2">⭐</span>
+    <span class="float-shape shape-3">🌈</span>
+    <span class="float-shape shape-4">✨</span>
+    <span class="float-shape shape-5">🎈</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="الرئيسية - عالم المرح">
+        <span class="brand-icon" aria-hidden="true">🌟</span>
+        <span class="brand-text">
+          <strong>عالم المرح</strong>
+          <small>صور • قصص • ألعاب</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="فتح القائمة">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#hero" class="nav-pill nav-home">🏠 الرئيسية</a>
+        <a href="#gallery" class="nav-pill nav-gallery">🖼️ معرض الصور</a>
+        <a href="#stories" class="nav-pill nav-stories">📖 القصص</a>
+        <a href="#games" class="nav-pill nav-games">🎮 الألعاب</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="star-badge" title="النجوم التي جمعتها من القصص والألعاب">
+          <span class="star-spin" aria-hidden="true">⭐</span>
+          <span id="starCount">0</span>
+          <span>نجمة</span>
+        </div>
+        <button id="soundToggle" class="btn-sound" type="button" aria-pressed="true" title="تشغيل أو إيقاف المؤثرات الصوتية">
+          <span id="soundIcon">🔊</span>
+          <span class="sound-label">الصوت</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">🎈 مكان آمن وممتع للأبطال الصغار</div>
+          <h1>تعلّم، اقرأ، والعب في <span class="highlight-text">عالمٍ مليء بالخيال!</span></h1>
+          <p class="hero-subtitle">
+            استكشف أجمل الصور والمعلومات الشيّقة، واستمتع بقصص مصوّرة تُقرأ بالصوت، واختبر ذكاءك وإبداعك في ألعاب ممتعة تجمع لك النجوم!
+          </p>
+          <div class="hero-cta-group">
+            <a href="#stories" class="btn-toy btn-coral">📖 ابدأ قصة جديدة</a>
+            <a href="#games" class="btn-toy btn-sky">🎮 العب الآن</a>
+            <a href="#gallery" class="btn-toy btn-sunny">🖼️ تصفح الصور</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="assets/images/hero-kids-world.jpg" alt="رسوم كرتونية لطيفة لدب وأرنب ومنطاد ملون فوق التلال الخضراء" />
+            <div class="floating-tag tag-top">✨ حكايات ساحرة</div>
+            <div class="floating-tag tag-bottom">🎨 رسم وألعاب</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Highlights -->
+      <div class="container features-strip">
+        <a href="#gallery" class="feature-card card-mint">
+          <span class="feature-emoji" aria-hidden="true">🦋</span>
+          <div>
+            <h3>صور ومعلومات</h3>
+            <p>حيوانات، فضاء، بحار وديناصورات</p>
+          </div>
+        </a>
+        <a href="#stories" class="feature-card card-coral">
+          <span class="feature-emoji" aria-hidden="true">📚</span>
+          <div>
+            <h3>قصص مصورة</h3>
+            <p>اقرأ الصفحة تلو الأخرى أو استمع</p>
+          </div>
+        </a>
+        <a href="#games" class="feature-card card-purple">
+          <span class="feature-emoji" aria-hidden="true">🧩</span>
+          <div>
+            <h3>4 ألعاب ذكية</h3>
+            <p>ذاكرة، حساب، تلوين، وألغاز</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Picture Gallery Section -->
+    <section id="gallery" class="section-block section-gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill pill-sky">🖼️ معرض الصور</span>
+          <h2>صور جميلة ومعلومات مدهشة</h2>
+          <p>اضغط على أي صورة لتكبيرها واكتشاف معلومة رائعة والاستماع إليها!</p>
+        </div>
+
+        <div class="filter-bar" id="galleryFilters" role="tablist" aria-label="تصنيف الصور">
+          <button type="button" class="filter-btn active" data-category="all">🌈 الكل</button>
+          <button type="button" class="filter-btn" data-category="animals">🦁 الحيوانات</button>
+          <button type="button" class="filter-btn" data-category="space">🚀 الفضاء</button>
+          <button type="button" class="filter-btn" data-category="nature">🌊 البحار والطبيعة</button>
+          <button type="button" class="filter-btn" data-category="dinosaurs">🦕 الديناصورات</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories Library Section -->
+    <section id="stories" class="section-block section-stories">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill pill-coral">📖 مكتبة القصص</span>
+          <h2>حكايات قبل النوم وبعد اللعب</h2>
+          <p>اختر قصة، قلّب الصفحات المصوّرة، واحصل على نجمتين عند إتمام كل قصة!</p>
+        </div>
+
+        <div class="stories-grid" id="storiesGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Games Corner Section -->
+    <section id="games" class="section-block section-games">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill pill-purple">🎮 ركن الألعاب</span>
+          <h2>العب واجمع النجوم!</h2>
+          <p>اختر لعبتك المفضلة واستمتع بالتحدي والإبداع.</p>
+        </div>
+
+        <div class="games-tabs" id="gameTabs" role="tablist" aria-label="اختر لعبة">
+          <button type="button" class="game-tab active" data-game="memory" role="tab" aria-selected="true">
+            <span>🃏</span> لعبة الذاكرة
+          </button>
+          <button type="button" class="game-tab" data-game="math" role="tab" aria-selected="false">
+            <span>🔢</span> تحدي الحساب
+          </button>
+          <button type="button" class="game-tab" data-game="coloring" role="tab" aria-selected="false">
+            <span>🎨</span> مرسم الأطفال
+          </button>
+          <button type="button" class="game-tab" data-game="riddle" role="tab" aria-selected="false">
+            <span>🦁</span> لغز من أنا؟
+          </button>
+        </div>
+
+        <div class="game-stage">
+          <!-- Game 1: Memory Match -->
+          <div class="game-panel active" id="panel-memory" role="tabpanel">
+            <div class="game-toolbar">
+              <div class="game-stats">
+                <span class="stat-chip">المحاولات: <strong id="memoryMoves">0</strong></span>
+                <span class="stat-chip">الأزواج: <strong id="memoryMatches">0 / 4</strong></span>
+                <span class="stat-chip">الوقت: <strong id="memoryTimer">00:00</strong></span>
+              </div>
+              <div class="difficulty-group" aria-label="مستوى الصعوبة">
+                <button type="button" class="diff-btn active" data-pairs="4">سهل (8)</button>
+                <button type="button" class="diff-btn" data-pairs="6">متوسط (12)</button>
+                <button type="button" class="diff-btn" data-pairs="8">بطل (16)</button>
+                <button type="button" class="btn-toy btn-sunny btn-sm" id="memoryRestart">🔄 إعادة</button>
+              </div>
+            </div>
+            <div class="memory-board" id="memoryBoard"></div>
+            <div class="game-banner hidden" id="memoryWinBanner">
+              🎉 أحسنت يا بطل! وجدت كل البطاقات المتشابهة وحصلت على +2 ⭐
+            </div>
+          </div>
+
+          <!-- Game 2: Visual Math Adventure -->
+          <div class="game-panel" id="panel-math" role="tabpanel">
+            <div class="game-toolbar">
+              <div class="game-stats">
+                <span class="stat-chip">الإجابات الصحيحة: <strong id="mathScore">0</strong></span>
+                <span class="stat-chip">سلسلة النجاح: <strong id="mathStreak">0 🔥</strong></span>
+              </div>
+              <button type="button" class="btn-toy btn-sky btn-sm" id="mathNextBtn">🎲 سؤال جديد</button>
+            </div>
+
+            <div class="math-arena">
+              <p class="math-prompt" id="mathPrompt">كم عدد الفواكه كلها؟</p>
+              <div class="math-visual-box" id="mathVisualBox"></div>
+              <div class="math-equation" id="mathEquation">3 + 2 = ؟</div>
+              <div class="math-options" id="mathOptions"></div>
+              <div class="math-feedback" id="mathFeedback" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Game 3: Coloring & Drawing Studio -->
+          <div class="game-panel" id="panel-coloring" role="tabpanel">
+            <div class="coloring-toolbar">
+              <div class="template-group">
+                <span class="tool-label">اختر لوحة:</span>
+                <button type="button" class="tpl-btn active" data-template="free">✨ رسم حر</button>
+                <button type="button" class="tpl-btn" data-template="rocket">🚀 صاروخ</button>
+                <button type="button" class="tpl-btn" data-template="butterfly">🦋 فراشة</button>
+                <button type="button" class="tpl-btn" data-template="house">🏡 بيت سعيد</button>
+              </div>
+              <div class="canvas-actions">
+                <button type="button" class="btn-toy btn-coral btn-sm" id="clearCanvasBtn">🗑️ مسح</button>
+                <button type="button" class="btn-toy btn-mint btn-sm" id="saveCanvasBtn">💾 حفظ اللوحة</button>
+              </div>
+            </div>
+
+            <div class="coloring-workspace">
+              <div class="palette-sidebar">
+                <div class="tool-section">
+                  <span class="tool-label">الألوان</span>
+                  <div class="color-swatches" id="colorSwatches"></div>
+                </div>
+                <div class="tool-section">
+                  <span class="tool-label">حجم الفرشاة</span>
+                  <div class="brush-sizes" id="brushSizes">
+                    <button type="button" class="size-btn" data-size="5" aria-label="رفيع"><span style="width:8px;height:8px"></span></button>
+                    <button type="button" class="size-btn active" data-size="12" aria-label="متوسط"><span style="width:14px;height:14px"></span></button>
+                    <button type="button" class="size-btn" data-size="22" aria-label="عريض"><span style="width:22px;height:22px"></span></button>
+                    <button type="button" class="size-btn eraser-btn" id="eraserBtn" aria-label="ممحاة">🧽</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="canvas-wrapper">
+                <canvas id="drawCanvas" width="680" height="420"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 4: Animal Riddle ("من أنا؟") -->
+          <div class="game-panel" id="panel-riddle" role="tabpanel">
+            <div class="game-toolbar">
+              <div class="game-stats">
+                <span class="stat-chip">الألغاز المحلولة: <strong id="riddleSolved">0</strong></span>
+              </div>
+              <div class="difficulty-group">
+                <button type="button" class="btn-toy btn-sunny btn-sm" id="riddleHintBtn">💡 تلميح إضافي</button>
+                <button type="button" class="btn-toy btn-sky btn-sm" id="riddleNextBtn">➡️ اللغز التالي</button>
+              </div>
+            </div>
+
+            <div class="riddle-arena">
+              <div class="riddle-card">
+                <span class="riddle-badge">🤔 فكّر معي</span>
+                <p class="riddle-question" id="riddleQuestion"></p>
+                <p class="riddle-hint hidden" id="riddleHint"></p>
+              </div>
+              <div class="riddle-options" id="riddleOptions"></div>
+              <div class="math-feedback" id="riddleFeedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span>🌟</span>
+        <strong>عالم المرح للأطفال</strong>
+        <p>مصمم بعناية ليكون مساحة إبداعية وآمنة للقراءة واللعب والاكتشاف.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#gallery">معرض الصور</a>
+        <a href="#stories">مكتبة القصص</a>
+        <a href="#games">ركن الألعاب</a>
+        <button type="button" id="resetStarsBtn" class="reset-stars-btn">تصفير النجوم</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Picture Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="modalPicTitle">
+    <div class="modal-card modal-picture">
+      <button type="button" class="modal-close" id="closeGalleryModal" aria-label="إغلاق">✕</button>
+      <div class="modal-pic-layout">
+        <div class="modal-pic-frame">
+          <img id="modalPicImg" src="" alt="" />
+        </div>
+        <div class="modal-pic-info">
+          <span class="modal-cat-badge" id="modalPicCategory"></span>
+          <h3 id="modalPicTitle"></h3>
+          <div class="fact-box">
+            <strong>💡 هل تعلم؟</strong>
+            <p id="modalPicFact"></p>
+          </div>
+          <div class="modal-pic-actions">
+            <button type="button" class="btn-toy btn-sky btn-sm" id="speakFactBtn">🔊 استمع للمعلومة</button>
+            <button type="button" class="btn-toy btn-coral btn-sm" id="likePicBtn">❤️ أعجبني (<span id="modalPicLikes">0</span>)</button>
+          </div>
+          <div class="modal-pic-nav">
+            <button type="button" class="nav-arrow-btn" id="prevPicBtn">➔ السابقة</button>
+            <button type="button" class="nav-arrow-btn" id="nextPicBtn">التالية ⬅️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Storybook Reader Modal -->
+  <div class="modal-backdrop hidden" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="modal-card modal-story">
+      <div class="story-modal-header">
+        <div>
+          <span class="story-moral-pill" id="storyModalMoral"></span>
+          <h3 id="storyModalTitle"></h3>
+        </div>
+        <div class="story-controls">
+          <button type="button" class="ctrl-btn" id="fontDecreaseBtn" title="تصغير الخط">أ-</button>
+          <button type="button" class="ctrl-btn" id="fontIncreaseBtn" title="تكبير الخط">أ+</button>
+          <button type="button" class="ctrl-btn ctrl-speak" id="speakStoryBtn">🔊 اقرأ لي</button>
+          <button type="button" class="modal-close inline-close" id="closeStoryModal" aria-label="إغلاق القصة">✕</button>
+        </div>
+      </div>
+
+      <div class="story-book-spread">
+        <div class="story-illustration-pane">
+          <img id="storyPageImg" src="" alt="" />
+          <div class="story-scene-emoji" id="storySceneEmoji" aria-hidden="true"></div>
+        </div>
+        <div class="story-text-pane">
+          <div class="page-badge" id="storyPageIndicator">صفحة 1 من 5</div>
+          <p class="story-page-text" id="storyPageText"></p>
+        </div>
+      </div>
+
+      <div class="story-modal-footer">
+        <button type="button" class="btn-toy btn-sunny btn-sm" id="storyPrevBtn">➔ الصفحة السابقة</button>
+        <div class="story-dots" id="storyDots" aria-hidden="true"></div>
+        <button type="button" class="btn-toy btn-coral btn-sm" id="storyNextBtn">الصفحة التالية ⬅️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
